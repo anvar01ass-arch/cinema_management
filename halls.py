@@ -18,7 +18,31 @@ def read_positive_number(message):
 
 
 def add_hall(halls):
-    print("Р¤СѓРЅРєС†РёСЏ РІ СЂР°Р·СЂР°Р±РѕС‚РєРµ.")
+    print("\n--- Добавление кинозала ---")
+
+    name = input("Название зала: ").strip()
+    if name == "":
+        print("Ошибка: название зала не должно быть пустым.")
+        return
+
+    rows = read_positive_number("Количество рядов: ")
+    if rows is None:
+        print("Ошибка: количество рядов должно быть положительным числом.")
+        return
+
+    seats_per_row = read_positive_number("Количество мест в ряду: ")
+    if seats_per_row is None:
+        print("Ошибка: количество мест должно быть положительным числом.")
+        return
+
+    hall = {
+        "id": get_next_id(halls),
+        "name": name,
+        "rows": rows,
+        "seats_per_row": seats_per_row
+    }
+    halls.append(hall)
+    print("Зал «" + name + "» добавлен с ID " + str(hall["id"]) + ".")
 
 
 def show_halls(halls):
