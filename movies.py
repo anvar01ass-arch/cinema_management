@@ -1,8 +1,8 @@
-# Модуль фильмов (Студент №1 — Team Lead)
+# РњРѕРґСѓР»СЊ С„РёР»СЊРјРѕРІ (РЎС‚СѓРґРµРЅС‚ в„–1 вЂ” Team Lead)
 
 
 def get_next_id(items):
-    # Новый ID = самый большой ID + 1
+    # РќРѕРІС‹Р№ ID = СЃР°РјС‹Р№ Р±РѕР»СЊС€РѕР№ ID + 1
     max_id = 0
     for item in items:
         if item["id"] > max_id:
@@ -11,20 +11,20 @@ def get_next_id(items):
 
 
 def add_movie(movies):
-    print("\n--- Добавление фильма ---")
+    print("\n--- Р”РѕР±Р°РІР»РµРЅРёРµ С„РёР»СЊРјР° ---")
 
-    title = input("Название фильма: ").strip()
+    title = input("РќР°Р·РІР°РЅРёРµ С„РёР»СЊРјР°: ").strip()
     if title == "":
-        print("Ошибка: название не должно быть пустым.")
+        print("РћС€РёР±РєР°: РЅР°Р·РІР°РЅРёРµ РЅРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.")
         return
 
-    genre = input("Жанр: ").strip()
+    genre = input("Р–Р°РЅСЂ: ").strip()
     if genre == "":
-        genre = "Не указан"
+        genre = "РќРµ СѓРєР°Р·Р°РЅ"
 
-    duration_text = input("Продолжительность (в минутах): ").strip()
+    duration_text = input("РџСЂРѕРґРѕР»Р¶РёС‚РµР»СЊРЅРѕСЃС‚СЊ (РІ РјРёРЅСѓС‚Р°С…): ").strip()
     if not duration_text.isdigit() or int(duration_text) <= 0:
-        print("Ошибка: продолжительность должна быть положительным числом.")
+        print("РћС€РёР±РєР°: РїСЂРѕРґРѕР»Р¶РёС‚РµР»СЊРЅРѕСЃС‚СЊ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј С‡РёСЃР»РѕРј.")
         return
 
     movie = {
@@ -34,17 +34,40 @@ def add_movie(movies):
         "duration": int(duration_text)
     }
     movies.append(movie)
-    print("Фильм «" + title + "» добавлен с ID " + str(movie["id"]) + ".")
+    print("Р¤РёР»СЊРј В«" + title + "В» РґРѕР±Р°РІР»РµРЅ СЃ ID " + str(movie["id"]) + ".")
 
 
 def show_movies(movies):
-    print("\n--- Список фильмов ---")
+    print("\n--- РЎРїРёСЃРѕРє С„РёР»СЊРјРѕРІ ---")
 
     if len(movies) == 0:
-        print("Фильмов пока нет.")
+        print("Р¤РёР»СЊРјРѕРІ РїРѕРєР° РЅРµС‚.")
         return
 
     for movie in movies:
         print(str(movie["id"]) + ". " + movie["title"]
-              + " | Жанр: " + movie["genre"]
-              + " | " + str(movie["duration"]) + " мин.")
+              + " | Р–Р°РЅСЂ: " + movie["genre"]
+              + " | " + str(movie["duration"]) + " РјРёРЅ.")
+
+
+def delete_movie(movies):
+    print("\n--- РЈРґР°Р»РµРЅРёРµ С„РёР»СЊРјР° ---")
+
+    if len(movies) == 0:
+        print("Р¤РёР»СЊРјРѕРІ РїРѕРєР° РЅРµС‚, СѓРґР°Р»СЏС‚СЊ РЅРµС‡РµРіРѕ.")
+        return
+
+    show_movies(movies)
+    id_text = input("Р’РІРµРґРёС‚Рµ ID С„РёР»СЊРјР° РґР»СЏ СѓРґР°Р»РµРЅРёСЏ: ").strip()
+    if not id_text.isdigit():
+        print("РћС€РёР±РєР°: ID РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ С‡РёСЃР»РѕРј.")
+        return
+
+    movie_id = int(id_text)
+    for movie in movies:
+        if movie["id"] == movie_id:
+            movies.remove(movie)
+            print("Р¤РёР»СЊРј В«" + movie["title"] + "В» СѓРґР°Р»С‘РЅ.")
+            return
+
+    print("Р¤РёР»СЊРј СЃ ID " + str(movie_id) + " РЅРµ РЅР°Р№РґРµРЅ.")
