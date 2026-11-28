@@ -18,7 +18,49 @@ def find_by_id(items, item_id):
 
 
 def add_session(sessions, movies, halls):
-    print("Р¤СѓРЅРєС†РёСЏ РІ СЂР°Р·СЂР°Р±РѕС‚РєРµ.")
+    print("\n--- Создание сеанса ---")
+
+    if len(movies) == 0 or len(halls) == 0:
+        print("Ошибка: сначала добавьте хотя бы один фильм и один зал.")
+        return
+
+    print("Доступные фильмы:")
+    for movie in movies:
+        print("  " + str(movie["id"]) + ". " + movie["title"])
+
+    movie_text = input("ID фильма: ").strip()
+    if not movie_text.isdigit() or find_by_id(movies, int(movie_text)) is None:
+        print("Ошибка: фильм с таким ID не найден.")
+        return
+
+    print("Доступные залы:")
+    for hall in halls:
+        print("  " + str(hall["id"]) + ". " + hall["name"])
+
+    hall_text = input("ID зала: ").strip()
+    if not hall_text.isdigit() or find_by_id(halls, int(hall_text)) is None:
+        print("Ошибка: зал с таким ID не найден.")
+        return
+
+    date = input("Дата (ГГГГ-ММ-ДД): ").strip()
+    if date == "":
+        print("Ошибка: дата не должна быть пустой.")
+        return
+
+    time = input("Время (ЧЧ:ММ): ").strip()
+    if time == "":
+        print("Ошибка: время не должно быть пустым.")
+        return
+
+    session = {
+        "id": get_next_id(sessions),
+        "movie_id": int(movie_text),
+        "hall_id": int(hall_text),
+        "date": date,
+        "time": time
+    }
+    sessions.append(session)
+    print("Сеанс создан с ID " + str(session["id"]) + ".")
 
 
 def show_sessions(sessions, movies, halls):
