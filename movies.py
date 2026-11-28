@@ -35,3 +35,16 @@ def add_movie(movies):
     }
     movies.append(movie)
     print("Фильм «" + title + "» добавлен с ID " + str(movie["id"]) + ".")
+
+
+def show_movies(movies):
+    print("\n--- Список фильмов ---")
+
+    if len(movies) == 0:
+        print("Фильмов пока нет.")
+        return
+
+    for movie in movies:
+        print(str(movie["id"]) + ". " + movie["title"]
+              + " | Жанр: " + movie["genre"]
+              + " | " + str(movie["duration"]) + " мин.")
