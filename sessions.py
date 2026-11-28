@@ -1,4 +1,4 @@
-# Модуль сеансов (Студент №3)
+# РњРѕРґСѓР»СЊ СЃРµР°РЅСЃРѕРІ (РЎС‚СѓРґРµРЅС‚ в„–3)
 
 
 def get_next_id(items):
@@ -10,7 +10,7 @@ def get_next_id(items):
 
 
 def find_by_id(items, item_id):
-    # Ищет словарь с нужным ID в списке, иначе возвращает None
+    # РС‰РµС‚ СЃР»РѕРІР°СЂСЊ СЃ РЅСѓР¶РЅС‹Рј ID РІ СЃРїРёСЃРєРµ, РёРЅР°С‡Рµ РІРѕР·РІСЂР°С‰Р°РµС‚ None
     for item in items:
         if item["id"] == item_id:
             return item
@@ -18,38 +18,38 @@ def find_by_id(items, item_id):
 
 
 def add_session(sessions, movies, halls):
-    print("\n--- Создание сеанса ---")
+    print("\n--- РЎРѕР·РґР°РЅРёРµ СЃРµР°РЅСЃР° ---")
 
     if len(movies) == 0 or len(halls) == 0:
-        print("Ошибка: сначала добавьте хотя бы один фильм и один зал.")
+        print("РћС€РёР±РєР°: СЃРЅР°С‡Р°Р»Р° РґРѕР±Р°РІСЊС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ С„РёР»СЊРј Рё РѕРґРёРЅ Р·Р°Р».")
         return
 
-    print("Доступные фильмы:")
+    print("Р”РѕСЃС‚СѓРїРЅС‹Рµ С„РёР»СЊРјС‹:")
     for movie in movies:
         print("  " + str(movie["id"]) + ". " + movie["title"])
 
-    movie_text = input("ID фильма: ").strip()
+    movie_text = input("ID С„РёР»СЊРјР°: ").strip()
     if not movie_text.isdigit() or find_by_id(movies, int(movie_text)) is None:
-        print("Ошибка: фильм с таким ID не найден.")
+        print("РћС€РёР±РєР°: С„РёР»СЊРј СЃ С‚Р°РєРёРј ID РЅРµ РЅР°Р№РґРµРЅ.")
         return
 
-    print("Доступные залы:")
+    print("Р”РѕСЃС‚СѓРїРЅС‹Рµ Р·Р°Р»С‹:")
     for hall in halls:
         print("  " + str(hall["id"]) + ". " + hall["name"])
 
-    hall_text = input("ID зала: ").strip()
+    hall_text = input("ID Р·Р°Р»Р°: ").strip()
     if not hall_text.isdigit() or find_by_id(halls, int(hall_text)) is None:
-        print("Ошибка: зал с таким ID не найден.")
+        print("РћС€РёР±РєР°: Р·Р°Р» СЃ С‚Р°РєРёРј ID РЅРµ РЅР°Р№РґРµРЅ.")
         return
 
-    date = input("Дата (ГГГГ-ММ-ДД): ").strip()
+    date = input("Р”Р°С‚Р° (Р“Р“Р“Р“-РњРњ-Р”Р”): ").strip()
     if date == "":
-        print("Ошибка: дата не должна быть пустой.")
+        print("РћС€РёР±РєР°: РґР°С‚Р° РЅРµ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїСѓСЃС‚РѕР№.")
         return
 
-    time = input("Время (ЧЧ:ММ): ").strip()
+    time = input("Р’СЂРµРјСЏ (Р§Р§:РњРњ): ").strip()
     if time == "":
-        print("Ошибка: время не должно быть пустым.")
+        print("РћС€РёР±РєР°: РІСЂРµРјСЏ РЅРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.")
         return
 
     session = {
@@ -60,8 +60,31 @@ def add_session(sessions, movies, halls):
         "time": time
     }
     sessions.append(session)
-    print("Сеанс создан с ID " + str(session["id"]) + ".")
+    print("РЎРµР°РЅСЃ СЃРѕР·РґР°РЅ СЃ ID " + str(session["id"]) + ".")
 
 
 def show_sessions(sessions, movies, halls):
-    print("Р¤СѓРЅРєС†РёСЏ РІ СЂР°Р·СЂР°Р±РѕС‚РєРµ.")
+    print("\n--- Р Р°СЃРїРёСЃР°РЅРёРµ СЃРµР°РЅСЃРѕРІ ---")
+
+    if len(sessions) == 0:
+        print("РЎРµР°РЅСЃРѕРІ РїРѕРєР° РЅРµС‚.")
+        return
+
+    for session in sessions:
+        movie = find_by_id(movies, session["movie_id"])
+        hall = find_by_id(halls, session["hall_id"])
+
+        # Р¤РёР»СЊРј РјРѕРіР»Рё СѓРґР°Р»РёС‚СЊ РїРѕСЃР»Рµ СЃРѕР·РґР°РЅРёСЏ СЃРµР°РЅСЃР°
+        if movie is None:
+            movie_title = "(С„РёР»СЊРј СѓРґР°Р»С‘РЅ)"
+        else:
+            movie_title = movie["title"]
+
+        if hall is None:
+            hall_name = "(Р·Р°Р» РЅРµ РЅР°Р№РґРµРЅ)"
+        else:
+            hall_name = hall["name"]
+
+        print(str(session["id"]) + ". " + movie_title
+              + " | " + hall_name
+              + " | " + session["date"] + " " + session["time"])
