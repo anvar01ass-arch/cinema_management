@@ -1,4 +1,4 @@
-# Модуль бронирований (Студент №4)
+# РњРѕРґСѓР»СЊ Р±СЂРѕРЅРёСЂРѕРІР°РЅРёР№ (РЎС‚СѓРґРµРЅС‚ в„–4)
 
 
 def get_next_id(items):
@@ -26,50 +26,50 @@ def is_seat_taken(bookings, session_id, row, seat):
 
 
 def add_booking(bookings, sessions, halls):
-    print("\n--- Бронирование места ---")
+    print("\n--- Р‘СЂРѕРЅРёСЂРѕРІР°РЅРёРµ РјРµСЃС‚Р° ---")
 
     if len(sessions) == 0:
-        print("Ошибка: сеансов пока нет, бронировать нечего.")
+        print("РћС€РёР±РєР°: СЃРµР°РЅСЃРѕРІ РїРѕРєР° РЅРµС‚, Р±СЂРѕРЅРёСЂРѕРІР°С‚СЊ РЅРµС‡РµРіРѕ.")
         return
 
-    print("Доступные сеансы:")
+    print("Р”РѕСЃС‚СѓРїРЅС‹Рµ СЃРµР°РЅСЃС‹:")
     for session in sessions:
         print("  " + str(session["id"]) + ". " + session["date"]
-              + " " + session["time"] + " (зал ID " + str(session["hall_id"]) + ")")
+              + " " + session["time"] + " (Р·Р°Р» ID " + str(session["hall_id"]) + ")")
 
-    session_text = input("ID сеанса: ").strip()
+    session_text = input("ID СЃРµР°РЅСЃР°: ").strip()
     if not session_text.isdigit():
-        print("Ошибка: ID должен быть числом.")
+        print("РћС€РёР±РєР°: ID РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ С‡РёСЃР»РѕРј.")
         return
     session = find_by_id(sessions, int(session_text))
     if session is None:
-        print("Ошибка: сеанс с таким ID не найден.")
+        print("РћС€РёР±РєР°: СЃРµР°РЅСЃ СЃ С‚Р°РєРёРј ID РЅРµ РЅР°Р№РґРµРЅ.")
         return
 
     hall = find_by_id(halls, session["hall_id"])
     if hall is None:
-        print("Ошибка: зал этого сеанса не найден.")
+        print("РћС€РёР±РєР°: Р·Р°Р» СЌС‚РѕРіРѕ СЃРµР°РЅСЃР° РЅРµ РЅР°Р№РґРµРЅ.")
         return
 
-    customer_name = input("Имя клиента: ").strip()
+    customer_name = input("РРјСЏ РєР»РёРµРЅС‚Р°: ").strip()
     if customer_name == "":
-        print("Ошибка: имя клиента не должно быть пустым.")
+        print("РћС€РёР±РєР°: РёРјСЏ РєР»РёРµРЅС‚Р° РЅРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.")
         return
 
-    row_text = input("Номер ряда (1-" + str(hall["rows"]) + "): ").strip()
+    row_text = input("РќРѕРјРµСЂ СЂСЏРґР° (1-" + str(hall["rows"]) + "): ").strip()
     if not row_text.isdigit() or int(row_text) < 1 or int(row_text) > hall["rows"]:
-        print("Ошибка: такого ряда нет в этом зале.")
+        print("РћС€РёР±РєР°: С‚Р°РєРѕРіРѕ СЂСЏРґР° РЅРµС‚ РІ СЌС‚РѕРј Р·Р°Р»Рµ.")
         return
 
-    seat_text = input("Номер места (1-" + str(hall["seats_per_row"]) + "): ").strip()
+    seat_text = input("РќРѕРјРµСЂ РјРµСЃС‚Р° (1-" + str(hall["seats_per_row"]) + "): ").strip()
     if not seat_text.isdigit() or int(seat_text) < 1 or int(seat_text) > hall["seats_per_row"]:
-        print("Ошибка: такого места нет в этом ряду.")
+        print("РћС€РёР±РєР°: С‚Р°РєРѕРіРѕ РјРµСЃС‚Р° РЅРµС‚ РІ СЌС‚РѕРј СЂСЏРґСѓ.")
         return
 
     row = int(row_text)
     seat = int(seat_text)
     if is_seat_taken(bookings, session["id"], row, seat):
-        print("Ошибка: это место на этот сеанс уже забронировано.")
+        print("РћС€РёР±РєР°: СЌС‚Рѕ РјРµСЃС‚Рѕ РЅР° СЌС‚РѕС‚ СЃРµР°РЅСЃ СѓР¶Рµ Р·Р°Р±СЂРѕРЅРёСЂРѕРІР°РЅРѕ.")
         return
 
     booking = {
@@ -80,12 +80,45 @@ def add_booking(bookings, sessions, halls):
         "seat": seat
     }
     bookings.append(booking)
-    print("Место забронировано. ID бронирования: " + str(booking["id"]) + ".")
+    print("РњРµСЃС‚Рѕ Р·Р°Р±СЂРѕРЅРёСЂРѕРІР°РЅРѕ. ID Р±СЂРѕРЅРёСЂРѕРІР°РЅРёСЏ: " + str(booking["id"]) + ".")
 
 
 def show_bookings(bookings, sessions):
-    print("Р¤СѓРЅРєС†РёСЏ РІ СЂР°Р·СЂР°Р±РѕС‚РєРµ.")
+    print("\n--- РЎРїРёСЃРѕРє Р±СЂРѕРЅРёСЂРѕРІР°РЅРёР№ ---")
+
+    if len(bookings) == 0:
+        print("Р‘СЂРѕРЅРёСЂРѕРІР°РЅРёР№ РїРѕРєР° РЅРµС‚.")
+        return
+
+    for booking in bookings:
+        session = find_by_id(sessions, booking["session_id"])
+        if session is None:
+            when = "(СЃРµР°РЅСЃ РЅРµ РЅР°Р№РґРµРЅ)"
+        else:
+            when = session["date"] + " " + session["time"]
+
+        print(str(booking["id"]) + ". " + booking["customer_name"]
+              + " | РЎРµР°РЅСЃ " + str(booking["session_id"]) + " (" + when + ")"
+              + " | Р СЏРґ " + str(booking["row"])
+              + ", РјРµСЃС‚Рѕ " + str(booking["seat"]))
 
 
 def cancel_booking(bookings):
-    print("Р¤СѓРЅРєС†РёСЏ РІ СЂР°Р·СЂР°Р±РѕС‚РєРµ.")
+    print("\n--- РћС‚РјРµРЅР° Р±СЂРѕРЅРёСЂРѕРІР°РЅРёСЏ ---")
+
+    if len(bookings) == 0:
+        print("Р‘СЂРѕРЅРёСЂРѕРІР°РЅРёР№ РїРѕРєР° РЅРµС‚, РѕС‚РјРµРЅСЏС‚СЊ РЅРµС‡РµРіРѕ.")
+        return
+
+    id_text = input("Р’РІРµРґРёС‚Рµ ID Р±СЂРѕРЅРёСЂРѕРІР°РЅРёСЏ: ").strip()
+    if not id_text.isdigit():
+        print("РћС€РёР±РєР°: ID РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ С‡РёСЃР»РѕРј.")
+        return
+
+    booking = find_by_id(bookings, int(id_text))
+    if booking is None:
+        print("Р‘СЂРѕРЅРёСЂРѕРІР°РЅРёРµ СЃ ID " + id_text + " РЅРµ РЅР°Р№РґРµРЅРѕ.")
+        return
+
+    bookings.remove(booking)
+    print("Р‘СЂРѕРЅРёСЂРѕРІР°РЅРёРµ " + id_text + " РѕС‚РјРµРЅРµРЅРѕ.")
