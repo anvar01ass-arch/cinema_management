@@ -1,4 +1,4 @@
-# Модуль кинозалов (Студент №2)
+# РњРѕРґСѓР»СЊ РєРёРЅРѕР·Р°Р»РѕРІ (РЎС‚СѓРґРµРЅС‚ в„–2)
 
 
 def get_next_id(items):
@@ -10,7 +10,7 @@ def get_next_id(items):
 
 
 def read_positive_number(message):
-    # Возвращает положительное число или None, если ввод неверный
+    # Р’РѕР·РІСЂР°С‰Р°РµС‚ РїРѕР»РѕР¶РёС‚РµР»СЊРЅРѕРµ С‡РёСЃР»Рѕ РёР»Рё None, РµСЃР»Рё РІРІРѕРґ РЅРµРІРµСЂРЅС‹Р№
     text = input(message).strip()
     if not text.isdigit() or int(text) <= 0:
         return None
@@ -18,21 +18,21 @@ def read_positive_number(message):
 
 
 def add_hall(halls):
-    print("\n--- Добавление кинозала ---")
+    print("\n--- Р”РѕР±Р°РІР»РµРЅРёРµ РєРёРЅРѕР·Р°Р»Р° ---")
 
-    name = input("Название зала: ").strip()
+    name = input("РќР°Р·РІР°РЅРёРµ Р·Р°Р»Р°: ").strip()
     if name == "":
-        print("Ошибка: название зала не должно быть пустым.")
+        print("РћС€РёР±РєР°: РЅР°Р·РІР°РЅРёРµ Р·Р°Р»Р° РЅРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.")
         return
 
-    rows = read_positive_number("Количество рядов: ")
+    rows = read_positive_number("РљРѕР»РёС‡РµСЃС‚РІРѕ СЂСЏРґРѕРІ: ")
     if rows is None:
-        print("Ошибка: количество рядов должно быть положительным числом.")
+        print("РћС€РёР±РєР°: РєРѕР»РёС‡РµСЃС‚РІРѕ СЂСЏРґРѕРІ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј С‡РёСЃР»РѕРј.")
         return
 
-    seats_per_row = read_positive_number("Количество мест в ряду: ")
+    seats_per_row = read_positive_number("РљРѕР»РёС‡РµСЃС‚РІРѕ РјРµСЃС‚ РІ СЂСЏРґСѓ: ")
     if seats_per_row is None:
-        print("Ошибка: количество мест должно быть положительным числом.")
+        print("РћС€РёР±РєР°: РєРѕР»РёС‡РµСЃС‚РІРѕ РјРµСЃС‚ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј С‡РёСЃР»РѕРј.")
         return
 
     hall = {
@@ -42,8 +42,19 @@ def add_hall(halls):
         "seats_per_row": seats_per_row
     }
     halls.append(hall)
-    print("Зал «" + name + "» добавлен с ID " + str(hall["id"]) + ".")
+    print("Р—Р°Р» В«" + name + "В» РґРѕР±Р°РІР»РµРЅ СЃ ID " + str(hall["id"]) + ".")
 
 
 def show_halls(halls):
-    print("Р¤СѓРЅРєС†РёСЏ РІ СЂР°Р·СЂР°Р±РѕС‚РєРµ.")
+    print("\n--- РЎРїРёСЃРѕРє РєРёРЅРѕР·Р°Р»РѕРІ ---")
+
+    if len(halls) == 0:
+        print("РљРёРЅРѕР·Р°Р»РѕРІ РїРѕРєР° РЅРµС‚.")
+        return
+
+    for hall in halls:
+        capacity = hall["rows"] * hall["seats_per_row"]
+        print(str(hall["id"]) + ". " + hall["name"]
+              + " | Р СЏРґРѕРІ: " + str(hall["rows"])
+              + " | РњРµСЃС‚ РІ СЂСЏРґСѓ: " + str(hall["seats_per_row"])
+              + " | Р’РјРµСЃС‚РёРјРѕСЃС‚СЊ: " + str(capacity))
